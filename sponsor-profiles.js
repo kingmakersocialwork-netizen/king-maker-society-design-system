@@ -15,6 +15,20 @@
       video: REEL_FUEL, videoLabel: 'Watch The Partnership Video',
       ig: 'https://www.instagram.com/fuelyourfightcamp/', handle: '@fuelyourfightcamp'
     },
+    "g'rilla box": {
+      name: "G'rilla Box",
+      line: 'Mouthguard care for fighters',
+      about: "G'rilla Box makes an anti-microbial mouthguard case and G'rilla Juice cleaning solution. They sponsor Daniel from the King Maker Society team.",
+      video: 'https://www.instagram.com/reel/DehyUfwyyOw/', videoLabel: 'Watch The Sponsor Announcement',
+      ig: 'https://www.instagram.com/grilla.box/', handle: '@grilla.box'
+    },
+    'maxed martial arts': {
+      name: 'Maxed Martial Arts',
+      line: 'Online martial arts training',
+      about: 'Maxed Martial Arts offers online training videos for martial artists, with 100+ videos in 7 languages.',
+      perk: 'King Maker Society members can message @maxed_martial_arts and mention King Maker Society to ask about 30 days of free access.',
+      ig: 'https://www.instagram.com/maxed_martial_arts/', handle: '@maxed_martial_arts'
+    },
     'bushido fresh': {
       name: 'Bushido Fresh',
       line: 'Clean gear. Warrior discipline.',
