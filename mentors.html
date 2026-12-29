@@ -192,7 +192,13 @@
 .hero-sub .hero-sub-copy { margin-left:auto; margin-right:auto; text-align:center; }
 .hero-sub .page-meta { justify-content:center; }
 .page-meta .pm { align-items:center; text-align:center; }
-.page-meta .pm-label { color:#fff; font-weight:800; }
+.page-meta .pm-label { color:#fff; font-weight:800; text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7); }
+.hero-sub-copy { text-shadow:0 2px 5px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.7) !important; }
+.hero-cta .btn-red { background:linear-gradient(180deg,#ff6b7d 0%,#e0213f 22%,#a30f2a 52%,#7a0a1f 70%,#d1223f 100%) !important; border:1px solid #5a0618 !important; color:#fff !important; text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.6); box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.35),0 8px 20px -8px rgba(160,10,40,.8); }
+.hero-cta .btn-red:hover { filter:brightness(1.12); }
+.page-meta .pm-num { background:linear-gradient(105deg,#7a5a12 0%,#c99a2e 14%,#f7e08a 30%,#fff6c9 42%,#e0b33f 56%,#a87a1c 74%,#f3d36b 90%,#8a6414 100%); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; filter:drop-shadow(0 3px 3px rgba(0,0,0,.85)); animation:pmShine 5s linear infinite; }
+@keyframes pmShine { 0%{background-position:0% 0} 100%{background-position:220% 0} }
+@media (prefers-reduced-motion:reduce){ .page-meta .pm-num{animation:none} }
 /* Group Calls nav fit */
   .nav-links { gap: 1.25rem; }
   .nav-links a { white-space: nowrap; letter-spacing: 0.1em; font-size: 0.8rem; }
@@ -256,16 +262,16 @@
   <div class="hero-vignette"></div>
   <div class="hero-inner" style="text-align:center;">
     <div class="hero-eyebrow eyebrow">Mentorship · King Maker Society</div>
-    <h1>One-On-One <span class="gold">Mentorship</span></h1>
+    <h1><img src="assets/one-on-one-mentorship.png" alt="One-On-One Mentorship" style="display:block;margin:0 auto;width:min(680px,92vw);height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));"></h1>
     <p class="hero-sub-copy hero-sub">Personalized guidance on your fight career, your content, and your growth outside the gym, built around your specific goals.</p>
     <div class="hero-cta">
       <a class="btn btn-red btn-lg btn-reflect" href="#what" data-scroll>See What You Get</a>
-      <a class="btn btn-outline btn-lg" href="#apply" data-scroll>See Membership</a>
+      <a class="btn btn-red btn-lg btn-reflect" href="#apply" data-scroll>See Membership</a>
     </div>
     <div class="page-meta">
-      <div class="pm"><span class="pm-num">1-4x</span><span class="pm-label">Mentorship Calls / Month</span></div>
+      <div class="pm"><span class="pm-num">1-12x</span><span class="pm-label">Mentorship Calls / Month</span></div>
       <div class="pm"><span class="pm-num">300+</span><span class="pm-label">Members</span></div>
-      <div class="pm"><span class="pm-num">4</span><span class="pm-label">Live Group Calls / Month</span></div>
+      <div class="pm"><span class="pm-num">4</span><span class="pm-label">Monthly Group Calls</span></div>
       <div class="pm"><span class="pm-num">4</span><span class="pm-label">Membership Tiers</span></div>
     </div>
   </div>
@@ -276,8 +282,8 @@
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow center">What You Get</span>
-      <h2 class="headline">Direct <span class="gold">Access</span></h2>
-      <p class="lead">Mentorship calls are part of every membership. Calls per month depend on your tier: Gold 1x, Platinum 2x, Diamond 4x.</p>
+      <h2 class="headline"><img src="assets/direct-access.png" alt="Direct Access" style="display:block;margin:0 auto;width:min(560px,86vw);height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));"></h2>
+      <p class="lead">Mentorship calls are part of every membership. Calls per month depend on your tier: Gold 1x, Platinum 2x, Diamond 4x, Crown 12x.</p>
     </div>
     <div class="grid-3 pillars-grid-3">
       <a class="card pillar reveal" href="#apply" data-scroll style="display:block;text-decoration:none;cursor:pointer;">
