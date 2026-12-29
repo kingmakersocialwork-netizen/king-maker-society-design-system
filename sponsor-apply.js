@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwpo7TjGdIGvvFKmG-uv5sA3MqaUL1D2lXzSV2CVJSr4KcZ94p_kJvgHFOJwqnuGArW/exec';
   var CALENDLY = 'https://calendly.com/jordanaliwork/1-1-call-w-jordan';
 
   var MEMBER = ['Paid Member', 'Free Community Member', 'Not Yet'];
