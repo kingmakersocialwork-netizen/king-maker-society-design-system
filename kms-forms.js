@@ -263,7 +263,7 @@
       inp('email', 'Email address', 'email', true, 'autocomplete="email"') +
       sel('source_heard', 'Where did you come from?', SOURCES, true) +
       sel('referrer', 'Did someone refer you?', REFERRERS, false) +
-      '<div class="kms-shirt">' + sel('shirt_size', 'T-shirt size (free shirt included)', SIZES, false) + '</div>' +
+      '<div class="kms-shirt">' + sel('shirt_size', 'T-shirt size (for your free shirt)', SIZES, false) + '</div>' +
       '<div class="kms-f"><span>How many months would you like to pay up front? <small>(include discount with multiple months)</small></span>' +
       '<div class="kms-dial"><input type="range" name="dial" min="0" max="' + (CONFIG.MONTHS.length - 1) + '" step="1" value="0" aria-label="Months to pay up front"><div class="kms-ticks">' + ticks + '</div></div></div>' +
       '<div class="kms-sum"></div><p class="kms-note"></p>' + HONEYPOT + CONSENT +
@@ -289,7 +289,7 @@
         '<div><span>You save</span><span>' + money(save) + '</span></div>' +
         '<div><span>Effective monthly price</span><span>' + money(total / m) + '</span></div>' +
         '<div class="tot"><span>Total today</span><span>' + money(total) + '</span></div>';
-      box.querySelector('.kms-note').textContent = (m > 1 ? 'One-time payment for ' + m + ' months. It does not renew automatically. ' : '') + (p.shirt ? 'A free King Maker Society t-shirt is included.' : '');
+      box.querySelector('.kms-note').textContent = (m > 1 ? 'One-time payment for ' + m + ' months. It does not renew automatically. ' : '') + (p.shirt ? (m > 1 ? 'A free King Maker Society t-shirt is included with this plan.' : 'You get a free King Maker Society t-shirt with your second month.') : '');
       var btn = box.querySelector('.kms-pay');
       if (linkFor()) { btn.disabled = false; btn.textContent = 'Continue to payment · ' + money(total); }
       else { btn.disabled = true; btn.textContent = 'Payment link coming soon'; }
