@@ -864,3 +864,10 @@ img { display: block; max-width: 100%; }
 @media (max-width: 640px) {
   .sponsor-logo-item { width: 94px; height: 94px; margin-left: -24px; }
 }
+
+
+/* ---- Reflective metallic gold (buttons, badges) ---- */
+:root{--gold-metal:linear-gradient(135deg,#7a5a12 0%,#c99a2e 14%,#f7e08a 30%,#fff6c9 42%,#e0b33f 56%,#a87a1c 74%,#f3d36b 90%,#8a6414 100%);--gold-metal-hover:linear-gradient(135deg,#8f6c18 0%,#d9aa38 14%,#fff0a8 30%,#ffffff 42%,#f0c852 56%,#bb8a24 74%,#fbe48a 90%,#9c7419 100%);}
+.btn-gold{background:var(--gold-metal);color:#1a1200;border-color:#e8c25a;text-shadow:0 1px 0 rgba(255,255,255,0.35);box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -2px 0 rgba(90,60,5,0.35),0 6px 18px -8px rgba(242,200,75,0.55);}
+.btn-gold:hover{background:var(--gold-metal-hover);color:#1a1200;border-color:#fff0a8;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),inset 0 -2px 0 rgba(90,60,5,0.3),0 14px 34px -14px rgba(242,200,75,0.75);}
+.badge-gold{background:var(--gold-metal);color:#1a1200;text-shadow:0 1px 0 rgba(255,255,255,0.35);}
