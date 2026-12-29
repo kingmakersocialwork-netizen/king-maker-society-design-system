@@ -64,6 +64,10 @@
 .tier-desc { display:block; font-size:0.72rem; color:var(--muted); line-height:1.4; }
 .tier-badge-pop { position:absolute; top:0.5rem; right:0.75rem; font-family:var(--font-label); font-size:0.55rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; background:var(--gold); color:#0a0a08; border-radius:4px; padding:0.15rem 0.45rem; }
 .tier-arrow { color:var(--gold); font-size:1.1rem; flex-shrink:0; }
+.price-tier.tier-gold,.price-amt .num.num-gold{background:linear-gradient(105deg,#7a5a12 0%,#c99a2e 14%,#f7e08a 30%,#fff6c9 42%,#e0b33f 56%,#a87a1c 74%,#f3d36b 90%,#8a6414 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));}
+.price-tier.tier-crown,.price-amt .num.num-crown{background:linear-gradient(100deg,#5e4208 0%,#b8860b 12%,#ffd84a 26%,#fff3b0 38%,#e8b520 50%,#8a5f0a 64%,#d9a21f 78%,#ffe27a 90%,#6b4a08 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));}
+.price-amt .num.num-platinum{background:linear-gradient(135deg,#888 0%,#d8d8d8 28%,#f4f4f4 50%,#bbb 72%,#888 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));}
+.price-amt .num.num-diamond{background:linear-gradient(135deg,#eaf9ff 0%,#ffffff 22%,#8fd8ec 44%,#ffffff 58%,#5fc0dd 76%,#eaf9ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));}
 .classes-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
 .classes-grid-2.single { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
 .classes-grid-2.triple { grid-template-columns: 1fr 1fr 1fr; }
@@ -437,7 +441,7 @@
       <article class="card price-card reveal">
         <div class="price-body">
           <div class="price-head"><span class="price-tier tier-gold">Gold</span><span class="badge badge-ghost">Community</span></div>
-          <div class="price-amt"><span class="num">$75</span><span class="cad">/ month · cancel anytime</span></div>
+          <div class="price-amt"><span class="num num-gold">$75</span><span class="cad">/ month · cancel anytime</span></div>
           <ul class="price-feats">
             <li><span><b>Access to all three community support chats</b>: every community brings a new set of fighters and brands to work with and get support from</span></li>
             <li><span>Access to every community group call on Zoom: helping fighters develop their personal fight brand and get sponsor attention</span></li>
@@ -454,7 +458,7 @@
         <div class="price-shimmer shimmer-platinum"></div>
         <div class="price-body">
           <div class="price-head"><span class="price-tier tier-platinum">Platinum</span><span class="badge badge-gold">Most Popular</span></div>
-          <div class="price-amt"><span class="num">$180</span><span class="cad">/ month · cancel anytime</span></div>
+          <div class="price-amt"><span class="num num-platinum">$180</span><span class="cad">/ month · cancel anytime</span></div>
           <ul class="price-feats">
             <li><span><b>Access to all three community support chats</b>: every community brings a new set of fighters and brands to work with and get support from</span></li>
             <li><span>Access to every community group call on Zoom: helping fighters develop their personal fight brand and get sponsor attention</span></li>
@@ -474,7 +478,7 @@
         <div class="price-shimmer shimmer-diamond"></div>
         <div class="price-body">
           <div class="price-head"><span class="price-tier tier-diamond">Diamond</span><span class="badge" style="background: #8fd8ec; color: var(--black);">Top Tier</span></div>
-          <div class="price-amt"><span class="num">$300</span><span class="cad">/ month · cancel anytime</span></div>
+          <div class="price-amt"><span class="num num-diamond">$300</span><span class="cad">/ month · cancel anytime</span></div>
           <ul class="price-feats">
             <li><span><b>Access to all three community support chats</b>: every community brings a new set of fighters and brands to work with and get support from</span></li>
             <li><span>Access to every community group call on Zoom: helping fighters develop their personal fight brand and get sponsor attention</span></li>
@@ -495,8 +499,8 @@
     <div class="pricing-unit">
       <article class="card price-card reveal">
         <div class="price-body">
-          <div class="price-head"><span class="price-tier tier-gold">Crown</span><span class="badge badge-gold">All In</span></div>
-          <div class="price-amt"><span class="num">$1,000</span><span class="cad">/ month</span></div>
+          <div class="price-head"><span class="price-tier tier-gold tier-crown">Crown</span><span class="badge badge-gold">All In</span></div>
+          <div class="price-amt"><span class="num num-crown">$1,000</span><span class="cad">/ month</span></div>
           <ul class="price-feats">
             <li><span><b>Editing</b>: we edit your content with you</span></li>
             <li><span>One-on-one mentorship calls, 12x a month (3 calls a week): helping you develop your personal fight brand</span></li>
