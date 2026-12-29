@@ -99,6 +99,11 @@
 /* Group Calls nav fit */
   .nav-links { gap: 1.25rem; }
   .nav-links a { white-space: nowrap; letter-spacing: 0.1em; font-size: 0.8rem; }
+/* Crown card */
+  .pricing-unit { max-width: 1200px; margin: 1.5rem auto 0; }
+  .pricing-unit .price-feats { columns: 2; column-gap: 2.5rem; }
+  .pricing-unit .price-feats li { break-inside: avoid; }
+  @media (max-width: 820px) { .pricing-unit { max-width: 460px; } .pricing-unit .price-feats { columns: 1; } }
 </style>
 </head>
 <body>
@@ -431,7 +436,7 @@
       <h2 class="headline" style="text-align:center;">
         <img src="assets/choose-your-level-headline.png?v=4" alt="Choose Your Level" class="section-headline-img">
       </h2>
-      <p class="lead">Three tiers. One community. Pick the level that matches your commitment and step in.</p>
+      <p class="lead">Three tiers. One community. Pick the level that matches your commitment and step in. Or go all in with the Crown.</p>
     </div>
     <div class="pricing-grid-3">
       <!-- $75 Gold -->
@@ -455,7 +460,7 @@
         <div class="price-shimmer shimmer-platinum"></div>
         <div class="price-body">
           <div class="price-head"><span class="price-tier tier-platinum">Platinum</span><span class="badge badge-gold">Most Popular</span></div>
-          <div class="price-amt"><span class="num">$150</span><span class="cad">/ month · cancel anytime</span></div>
+          <div class="price-amt"><span class="num">$180</span><span class="cad">/ month · cancel anytime</span></div>
           <ul class="price-feats">
             <li><span><b>Access to all three community support chats</b>: every community brings a new set of fighters and brands to work with and get support from</span></li>
             <li><span>Access to every community group call on Zoom: helping fighters develop their personal fight brand and get sponsor attention</span></li>
@@ -463,8 +468,9 @@
             <li><span>Access to community sponsor campaigns: helping you get more sponsor visibility as a fighter</span></li>
             <li><span>Weekly shoutouts across our brand pages</span></li>
             <li><span>Access to community video projects</span></li>
-          </ul>
-          <a class="btn btn-chrome btn-block btn-shine" href="#" data-modal="referral-modal">Join Platinum · $150/mo</a>
+          <li><span><b>Free King Maker Society t-shirt</b> included</span></li>
+</ul>
+          <a class="btn btn-chrome btn-block btn-shine" href="#" data-modal="referral-modal">Join Platinum · $180/mo</a>
           <span class="price-cancel">No contracts. Cancel anytime.</span>
         </div>
       </article>
@@ -483,14 +489,60 @@
             <li><span>Weekly shoutouts across our brand pages</span></li>
             <li><span>Access to community video projects</span></li>
             <li><span>We help you build out your personal media kit</span></li>
+          <li><span><b>Free King Maker Society t-shirt</b> included</span></li>
           </ul>
           <a class="btn btn-diamond btn-block btn-shine" href="#" data-modal="referral-modal">Join Diamond · $300/mo</a>
           <span class="price-cancel">No contracts. Cancel anytime.</span>
         </div>
       </article>
     </div>
+  
+    <!-- $1,000 Crown -->
+    <div class="pricing-unit">
+      <article class="card price-card reveal">
+        <div class="price-body">
+          <div class="price-head"><span class="price-tier tier-gold">Crown</span><span class="badge badge-gold">All In</span></div>
+          <div class="price-amt"><span class="num">$1,000</span><span class="cad">/ month</span></div>
+          <ul class="price-feats">
+            <li><span><b>Editing</b>: we edit your content with you</span></li>
+            <li><span>One-on-one mentorship calls: helping you develop your personal fight brand</span></li>
+            <li><span>Sponsorship priority: first look at community sponsor campaigns (opportunities are never guaranteed)</span></li>
+            <li><span>Access to all community chats</span></li>
+            <li><span>Access to every community group call on Zoom</span></li>
+            <li><span>Weekly shoutouts across our brand pages</span></li>
+            <li><span>We help you build out your personal media kit</span></li>
+            <li><span>Team projects with the King Maker Society team</span></li>
+          <li><span><b>Free King Maker Society t-shirt</b> included</span></li>
+</ul>
+          <a class="btn btn-gold btn-block btn-shine" href="#" data-plan="crown" data-modal="referral-modal">Buy Now · $1,000/mo</a>\n          <a class="btn btn-outline btn-block" style="margin-top:0.75rem;" href="#" data-modal="call-choice-modal">Book A Call First</a>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
+
+<section id="tee" class="kms-tee">
+  <style>
+    .kms-tee{padding:4rem 1.25rem;}
+    .kms-tee-wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
+    .kms-tee-img{border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,0.35);background:#fefefe;}
+    .kms-tee-img img{display:block;width:100%;height:auto;}
+    .kms-tee h2{margin:0 0 0.75rem;}
+    .kms-tee p{margin:0 0 1.25rem;opacity:0.85;line-height:1.6;}
+    .kms-tee small{display:block;margin-top:0.9rem;opacity:0.6;font-size:0.8rem;}
+    @media (max-width:820px){.kms-tee-wrap{grid-template-columns:1fr;gap:1.5rem;}}
+  </style>
+  <div class="kms-tee-wrap">
+    <div class="kms-tee-img"><img src="assets/kms-tee-front.jpg?v=1" alt="Black King Maker Society oversized tee with the chrome crown logo" loading="lazy"></div>
+    <div>
+      <h2>Wear The Crown</h2>
+      <p>The official King Maker Society oversized tee. Black, heavyweight feel, chrome crown logo on the front. Free with the Platinum, Diamond and Crown plans, or grab one on its own.</p>
+      <a class="btn btn-gold" href="https://fightclubcrate.com/products/king-maker-society-oversized-tee" target="_blank" rel="noopener noreferrer">Buy The Tee</a>
+      <small>Sold and shipped by Fight Club Crate. Opens in a new tab.</small>
+    </div>
+  </div>
+</section>
+
 
 
 <!-- ============ MARKETING VIDEO ============ -->
@@ -798,5 +850,5 @@ document.querySelector('#referral-modal .modal-close') && document.querySelector
 });
 </script>
 
-</body>
+<script src="kms-forms.js?v=1" defer></script>\n</body>
 </html>

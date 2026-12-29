@@ -1,0 +1,365 @@
+/* King Maker Society forms: call questionnaire, checkout with months dial, story links.
+   All settings are in CONFIG. Leads are sent to a Google Sheet through SHEET_ENDPOINT. */
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    // Paste the Google Apps Script web app URL here (see the setup steps).
+    SHEET_ENDPOINT: 'https://script.google.com/macros/s/AKfycbyNXOfA0DD6MGG7mK0vK_yWL4wtlMLQhB9NU2tlAd6nx4H1K8x6iL91G8t4lQ4dLW6Nwg/exec',
+    CALENDARS: {
+      jordan: 'https://calendly.com/jordanaliwork/1-1-call-w-jordan',
+      daniel: 'https://calendly.com/daniel1redmond/30min'
+    },
+    NAMES: { jordan: 'Jordan Ali', daniel: 'Daniel', mohammed: 'Mohammed' },
+    PLANS: {
+      gold: { name: 'Gold', price: 75, shirt: false },
+      platinum: { name: 'Platinum', price: 180, shirt: true },
+      diamond: { name: 'Diamond', price: 300, shirt: true },
+      crown: { name: 'Crown', price: 1000, shirt: true }
+    },
+    MONTHS: [1, 3, 6, 9, 12],
+    DISCOUNTS: { 1: 0, 3: 5, 6: 10, 9: 15, 12: 20 },
+    // Stripe payment links, one per plan and number of months. Leave '' until the link exists.
+    LINKS: {
+      gold: { 1: '', 3: '', 6: '', 9: '', 12: '' },
+      platinum: { 1: '', 3: '', 6: '', 9: '', 12: '' },
+      diamond: { 1: '', 3: '', 6: '', 9: '', 12: '' },
+      crown: { 1: '', 3: '', 6: '', 9: '', 12: '' }
+    }
+  };
+
+  var SOURCES = ['Instagram', 'TikTok', 'YouTube', 'A friend or teammate', 'A group call', 'Google search', 'Other'];
+  var REFERRERS = ['Nobody / not sure', 'Jordan Ali', 'Daniel', 'Mohammed'];
+  var GOALS = ['Grow my content', 'Get more sponsor attention', 'Build my personal fight brand', 'Community and support', 'Other'];
+  var SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+
+  /* ---------- helpers ---------- */
+  function qs(name) {
+    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+  function store(k, v) { try { if (v) localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  var refParam = qs('ref').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  if (refParam) store('kms_ref', refParam);
+  var srcParam = qs('src').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  if (srcParam) store('kms_src', srcParam);
+  function storyRef() { return load('kms_ref'); }
+  function enc(s) { return encodeURIComponent(s); }
+  function money(n) {
+    var s = (Math.round(n * 100) / 100).toFixed(2);
+    if (s.slice(-3) === '.00') s = s.slice(0, -3);
+    return '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',').replace(/(\.\d)$/, '$10');
+  }
+  function refName() { var r = storyRef(); return CONFIG.NAMES[r] || ''; }
+
+  function send(data) {
+    data.page = location.pathname.split('/').pop() || 'index.html';
+    data.story_ref = storyRef();
+    data.story_src = load('kms_src');
+    data.ts = new Date().toISOString();
+    if (!CONFIG.SHEET_ENDPOINT) {
+      try { console.warn('KMS forms: SHEET_ENDPOINT is not set, so this lead was NOT saved.'); } catch (e) {}
+      return;
+    }
+    var body = new URLSearchParams();
+    for (var k in data) { if (Object.prototype.hasOwnProperty.call(data, k)) body.append(k, data[k]); }
+    try { fetch(CONFIG.SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }); } catch (e) {}
+  }
+
+  /* ---------- styles ---------- */
+  var css = '' +
+    '.kms-ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-start;justify-content:center;z-index:10000;padding:16px;overflow:auto}' +
+    '.kms-ov.open{display:flex}' +
+    '.kms-box{background:#0e0d09;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:540px;width:100%;margin:auto;padding:24px;color:#f3efe6;position:relative;font-family:inherit}' +
+    '.kms-inline .kms-box{margin:0 auto}' +
+    '.kms-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#f3efe6;font-size:28px;line-height:1;cursor:pointer}' +
+    '.kms-box h3{margin:0 0 6px;font-size:1.4rem;color:var(--gold,#f2c44a)}' +
+    '.kms-box p.kms-sub{margin:0 0 16px;opacity:.85;font-size:.95rem}' +
+    '.kms-f{display:block;margin:0 0 12px}' +
+    '.kms-f>span{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-bottom:4px}' +
+    '.kms-f input,.kms-f select,.kms-f textarea{width:100%;box-sizing:border-box;background:#17150f;color:#f3efe6;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:10px 12px;font:inherit;font-size:1rem}' +
+    '.kms-f textarea{min-height:72px;resize:vertical}' +
+    '.kms-chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;opacity:.9;margin:6px 0 14px}' +
+    '.kms-chk input{margin-top:3px}' +
+    '.kms-btn{display:block;width:100%;text-align:center;box-sizing:border-box;background:var(--gold,#f2c44a);color:#111;border:0;border-radius:8px;padding:13px 16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;font-size:.95rem}' +
+    '.kms-btn[disabled]{opacity:.45;cursor:not-allowed}' +
+    '.kms-err{color:#ff8a7a;font-size:.88rem;min-height:1.2em;margin:0 0 8px}' +
+    '.kms-hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}' +
+    '.kms-plans{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 14px}' +
+    '.kms-plan{background:#17150f;color:#f3efe6;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:10px;cursor:pointer;text-align:left;font:inherit}' +
+    '.kms-plan b{display:block;color:var(--gold,#f2c44a)}' +
+    '.kms-plan.on{border-color:var(--gold,#f2c44a);box-shadow:0 0 0 1px var(--gold,#f2c44a) inset}' +
+    '.kms-dial{margin:6px 0 4px}' +
+    '.kms-dial input[type=range]{width:100%;accent-color:var(--gold,#f2c44a)}' +
+    '.kms-ticks{display:flex;justify-content:space-between;font-size:.75rem;opacity:.8}' +
+    '.kms-sum{background:#17150f;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;margin:10px 0 14px;font-size:.95rem}' +
+    '.kms-sum div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}' +
+    '.kms-sum .tot{font-weight:800;font-size:1.1rem;border-top:1px solid rgba(255,255,255,.18);margin-top:6px;padding-top:8px}' +
+    '.kms-badge{display:inline-block;background:var(--gold,#f2c44a);color:#111;border-radius:99px;padding:2px 10px;font-size:.75rem;font-weight:800;margin-left:8px;vertical-align:middle}' +
+    '.kms-note{font-size:.82rem;opacity:.8;margin:0 0 12px}' +
+    '.kms-done{text-align:center}.kms-done h3{margin-bottom:10px}';
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  /* ---------- form pieces ---------- */
+  function inp(name, label, type, req, extra) {
+    return '<label class="kms-f"><span>' + label + (req ? ' *' : '') + '</span><input name="' + name + '" type="' + (type || 'text') + '"' + (req ? ' required' : '') + ' ' + (extra || '') + '></label>';
+  }
+  function sel(name, label, opts, req) {
+    var o = '<option value="">Select one</option>';
+    for (var i = 0; i < opts.length; i++) o += '<option>' + opts[i] + '</option>';
+    return '<label class="kms-f"><span>' + label + (req ? ' *' : '') + '</span><select name="' + name + '"' + (req ? ' required' : '') + '>' + o + '</select></label>';
+  }
+  function area(name, label) {
+    return '<label class="kms-f"><span>' + label + '</span><textarea name="' + name + '" maxlength="600"></textarea></label>';
+  }
+  var HONEYPOT = '<div class="kms-hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>';
+  var CONSENT = '<label class="kms-chk"><input type="checkbox" name="consent" required><span>I agree that King Maker Society can contact me about this request. I have read the <a href="#" data-modal="terms-modal" style="color:var(--gold,#f2c44a)">Terms</a> and <a href="#" data-modal="privacy-modal" style="color:var(--gold,#f2c44a)">Privacy Policy</a>.</span></label>';
+
+  function makeOverlay(id) {
+    var ov = document.createElement('div');
+    ov.className = 'kms-ov';
+    ov.id = id;
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.addEventListener('click', function (e) { if (e.target === ov) closeKms(); });
+    document.body.appendChild(ov);
+    return ov;
+  }
+  function closeKms() {
+    var all = document.querySelectorAll('.kms-ov.open');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeSiteModals() {
+    var all = document.querySelectorAll('.modal-overlay.open');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function openKms(ov) { ov.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeKms(); });
+
+  function val(form, name) { var f = form.elements[name]; return f ? String(f.value || '').trim() : ''; }
+  function validate(form) {
+    if (val(form, 'company')) return 'spam';
+    if (!val(form, 'first_name')) return 'Please enter your first name.';
+    if (val(form, 'handle').length < 2) return 'Please enter your Instagram or TikTok handle.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val(form, 'email'))) return 'Please enter a valid email address.';
+    if (form.elements.consent && !form.elements.consent.checked) return 'Please tick the box to continue.';
+    return '';
+  }
+  function preselectReferrer(form) {
+    var n = refName();
+    if (n && form.elements.referrer) {
+      for (var i = 0; i < form.elements.referrer.options.length; i++) {
+        if (form.elements.referrer.options[i].text === n) form.elements.referrer.selectedIndex = i;
+      }
+    }
+    var s = load('kms_src');
+    if (s && form.elements.source_heard) {
+      for (var j = 0; j < form.elements.source_heard.options.length; j++) {
+        if (form.elements.source_heard.options[j].text.toLowerCase() === s) form.elements.source_heard.selectedIndex = j;
+      }
+    }
+  }
+  function questionFields() {
+    return inp('first_name', 'First name', 'text', true, 'autocomplete="given-name"') +
+      inp('handle', 'Instagram or TikTok handle', 'text', true, 'placeholder="@yourhandle"') +
+      inp('email', 'Email address', 'email', true, 'autocomplete="email"') +
+      inp('martial_art', 'Your martial art or sport', 'text', false) +
+      sel('goal', 'Main goal right now', GOALS, false) +
+      area('obstacle', 'What is your biggest obstacle right now?') +
+      sel('source_heard', 'Where did you come from?', SOURCES, true) +
+      sel('referrer', 'Did someone refer you?', REFERRERS, false);
+  }
+
+  /* ---------- call questionnaire (then calendar) ---------- */
+  var callOv = null;
+  function calendarUrl(who, first, email) {
+    var base = CONFIG.CALENDARS[who] || CONFIG.CALENDARS.jordan;
+    return base + (base.indexOf('?') < 0 ? '?' : '&') + 'name=' + enc(first) + '&email=' + enc(email);
+  }
+  function callFormHTML(who, inline) {
+    var pick = CONFIG.CALENDARS[who] ? '' : sel('talk_to', 'Who do you want to talk to?', ['Jordan Ali', 'Daniel'], true);
+    var title = CONFIG.NAMES[who] ? 'Before you book with ' + CONFIG.NAMES[who] : 'Before you book your call';
+    return (inline ? '' : '<button class="kms-x" type="button" aria-label="Close">&times;</button>') +
+      '<h3>' + title + '</h3>' +
+      '<p class="kms-sub">A few quick questions so the call is useful for you. It takes about a minute, then you pick a time.</p>' +
+      '<form novalidate>' + pick + questionFields() + HONEYPOT + CONSENT +
+      '<p class="kms-err" role="alert"></p><button class="kms-btn" type="submit">Continue to calendar</button></form>';
+  }
+  function wireCallForm(box, who) {
+    var form = box.querySelector('form');
+    var x = box.querySelector('.kms-x');
+    if (x) x.addEventListener('click', closeKms);
+    preselectReferrer(form);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = validate(form);
+      var errEl = form.querySelector('.kms-err');
+      if (err === 'spam') return;
+      if (err) { errEl.textContent = err; return; }
+      var target = who;
+      if (!CONFIG.CALENDARS[target]) target = val(form, 'talk_to') === 'Daniel' ? 'daniel' : 'jordan';
+      send({
+        type: who && refParam ? 'story_link' : 'call', first_name: val(form, 'first_name'), handle: val(form, 'handle'),
+        email: val(form, 'email'), talk_to: CONFIG.NAMES[target], referrer: val(form, 'referrer'),
+        source_heard: val(form, 'source_heard'), martial_art: val(form, 'martial_art'), goal: val(form, 'goal'),
+        obstacle: val(form, 'obstacle')
+      });
+      var url = calendarUrl(target, val(form, 'first_name'), val(form, 'email'));
+      var done = '<div class="kms-done"><h3>You are almost booked in</h3><p class="kms-sub">Thanks, ' + val(form, 'first_name').replace(/[<>&"]/g, '') +
+        '. Pick your time on the calendar.</p><a class="kms-btn" href="' + url + '" target="_blank" rel="noopener">Open the calendar</a></div>';
+      box.innerHTML = (box.classList.contains('kms-inlinebox') ? '' : '<button class="kms-x" type="button" aria-label="Close">&times;</button>') + done;
+      var x2 = box.querySelector('.kms-x');
+      if (x2) x2.addEventListener('click', closeKms);
+      try { window.open(url, '_blank', 'noopener'); } catch (er) {}
+    });
+  }
+  function openCall(who) {
+    if (!callOv) { callOv = makeOverlay('kms-call'); }
+    var box = document.createElement('div');
+    box.className = 'kms-box';
+    box.innerHTML = callFormHTML(who, false);
+    callOv.innerHTML = '';
+    callOv.appendChild(box);
+    wireCallForm(box, who);
+    openKms(callOv);
+  }
+
+  /* ---------- checkout ---------- */
+  var coOv = null, coPlan = 'platinum';
+  function planFromEl(t) {
+    var p = t.getAttribute('data-plan');
+    if (p && CONFIG.PLANS[p]) return p;
+    var card = t.closest ? t.closest('.price-card') : null;
+    if (card) {
+      var txt = card.textContent;
+      if (/Crown/i.test(txt)) return 'crown';
+      if (/Diamond/i.test(txt)) return 'diamond';
+      if (/Platinum/i.test(txt)) return 'platinum';
+      if (/Gold/i.test(txt)) return 'gold';
+    }
+    return null;
+  }
+  function openCheckout(plan) {
+    if (plan && CONFIG.PLANS[plan]) coPlan = plan;
+    if (!coOv) coOv = makeOverlay('kms-checkout');
+    var chips = '';
+    for (var k in CONFIG.PLANS) {
+      if (Object.prototype.hasOwnProperty.call(CONFIG.PLANS, k)) {
+        chips += '<button type="button" class="kms-plan" data-p="' + k + '"><b>' + CONFIG.PLANS[k].name + '</b>' + money(CONFIG.PLANS[k].price) + ' / month</button>';
+      }
+    }
+    var ticks = '';
+    for (var i = 0; i < CONFIG.MONTHS.length; i++) ticks += '<span>' + CONFIG.MONTHS[i] + ' mo</span>';
+    coOv.innerHTML = '<div class="kms-box"><button class="kms-x" type="button" aria-label="Close">&times;</button>' +
+      '<h3>Join King Maker Society</h3><p class="kms-sub">Tell us who you are, pick your plan and how many months to pay up front (discount included with multiple months).</p>' +
+      '<form novalidate><div class="kms-plans">' + chips + '</div>' +
+      inp('first_name', 'First name', 'text', true, 'autocomplete="given-name"') +
+      inp('handle', 'Instagram or TikTok handle', 'text', true, 'placeholder="@yourhandle"') +
+      inp('email', 'Email address', 'email', true, 'autocomplete="email"') +
+      sel('source_heard', 'Where did you come from?', SOURCES, true) +
+      sel('referrer', 'Did someone refer you?', REFERRERS, false) +
+      '<div class="kms-shirt">' + sel('shirt_size', 'T-shirt size (free shirt included)', SIZES, false) + '</div>' +
+      '<div class="kms-f"><span>How many months would you like to pay up front? <small>(include discount with multiple months)</small></span>' +
+      '<div class="kms-dial"><input type="range" name="dial" min="0" max="' + (CONFIG.MONTHS.length - 1) + '" step="1" value="0" aria-label="Months to pay up front"><div class="kms-ticks">' + ticks + '</div></div></div>' +
+      '<div class="kms-sum"></div><p class="kms-note"></p>' + HONEYPOT + CONSENT +
+      '<p class="kms-err" role="alert"></p><button class="kms-btn kms-pay" type="submit">Continue to payment</button></form></div>';
+    var box = coOv.querySelector('.kms-box');
+    var form = box.querySelector('form');
+    box.querySelector('.kms-x').addEventListener('click', closeKms);
+    preselectReferrer(form);
+
+    function months() { return CONFIG.MONTHS[parseInt(form.elements.dial.value, 10)]; }
+    function linkFor() { var l = CONFIG.LINKS[coPlan]; return l ? (l[months()] || '') : ''; }
+    function render() {
+      var p = CONFIG.PLANS[coPlan], m = months(), d = CONFIG.DISCOUNTS[m] || 0;
+      var base = p.price * m, total = base * (100 - d) / 100, save = base - total;
+      var chipsEl = box.querySelectorAll('.kms-plan');
+      for (var c = 0; c < chipsEl.length; c++) chipsEl[c].classList.toggle('on', chipsEl[c].getAttribute('data-p') === coPlan);
+      box.querySelector('.kms-shirt').style.display = p.shirt ? '' : 'none';
+      var badge = m === 12 ? '<span class="kms-badge">Best Value</span>' : (d ? '<span class="kms-badge">Save ' + d + '%</span>' : '');
+      box.querySelector('.kms-sum').innerHTML =
+        '<div><span>' + p.name + ' for ' + m + ' month' + (m > 1 ? 's' : '') + badge + '</span><span></span></div>' +
+        '<div><span>Original price</span><span>' + money(base) + '</span></div>' +
+        '<div><span>Discount</span><span>' + d + '%</span></div>' +
+        '<div><span>You save</span><span>' + money(save) + '</span></div>' +
+        '<div><span>Effective monthly price</span><span>' + money(total / m) + '</span></div>' +
+        '<div class="tot"><span>Total today</span><span>' + money(total) + '</span></div>';
+      box.querySelector('.kms-note').textContent = (m > 1 ? 'One-time payment for ' + m + ' months. It does not renew automatically. ' : '') + (p.shirt ? 'A free King Maker Society t-shirt is included.' : '');
+      var btn = box.querySelector('.kms-pay');
+      if (linkFor()) { btn.disabled = false; btn.textContent = 'Continue to payment · ' + money(total); }
+      else { btn.disabled = true; btn.textContent = 'Payment link coming soon'; }
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.kms-plan') : null;
+      if (b) { coPlan = b.getAttribute('data-p'); render(); }
+    });
+    form.elements.dial.addEventListener('input', render);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = validate(form), errEl = form.querySelector('.kms-err');
+      if (err === 'spam') return;
+      if (err) { errEl.textContent = err; return; }
+      var p = CONFIG.PLANS[coPlan];
+      if (p.shirt && !val(form, 'shirt_size')) { errEl.textContent = 'Please pick a t-shirt size.'; return; }
+      var link = linkFor();
+      if (!link) { errEl.textContent = 'That payment option is not open yet. Please try another or book a call.'; return; }
+      var m = months(), d = CONFIG.DISCOUNTS[m] || 0, total = p.price * m * (100 - d) / 100;
+      send({
+        type: 'checkout', first_name: val(form, 'first_name'), handle: val(form, 'handle'), email: val(form, 'email'),
+        referrer: val(form, 'referrer'), source_heard: val(form, 'source_heard'), plan: p.name, months: m,
+        discount_pct: d, total: total, shirt_size: p.shirt ? val(form, 'shirt_size') : ''
+      });
+      var refKey = (val(form, 'referrer') || 'none').toLowerCase().replace(/[^a-z0-9]/g, '');
+      var cref = [coPlan, m + 'm', refKey, val(form, 'source_heard').toLowerCase().replace(/[^a-z0-9]/g, ''), val(form, 'handle').replace(/[^A-Za-z0-9_-]/g, '')].join('_').slice(0, 190);
+      var url = link + (link.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + enc(val(form, 'email')) + '&client_reference_id=' + enc(cref);
+      setTimeout(function () { location.href = url; }, 400);
+    });
+    render();
+    openKms(coOv);
+  }
+
+  /* ---------- hooks ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-modal],#call-choice-modal a.ref-card') : null;
+    if (!t) return;
+    var dm = t.getAttribute('data-modal');
+    if (dm && dm !== 'referral-modal' && t.closest && t.closest('.kms-ov, .kms-inline')) {
+      var tgt = document.getElementById(dm);
+      if (tgt) { e.preventDefault(); e.stopPropagation(); tgt.classList.add('open'); tgt.style.zIndex = '10001'; }
+      return;
+    }
+    if (t.getAttribute('data-modal') === 'referral-modal') {
+      e.preventDefault(); e.stopPropagation();
+      closeSiteModals();
+      openCheckout(planFromEl(t));
+      return;
+    }
+    if (t.matches && t.matches('#call-choice-modal a.ref-card')) {
+      var href = t.getAttribute('href') || '';
+      var who = href.indexOf('daniel1redmond') > -1 ? 'daniel' : 'jordan';
+      e.preventDefault(); e.stopPropagation();
+      closeSiteModals();
+      openCall(who);
+    }
+  }, true);
+
+  /* ---------- standalone page (apply.html?ref=jordan) ---------- */
+  function initApply() {
+    var host = document.getElementById('kms-apply');
+    if (!host) return;
+    var who = storyRef();
+    if (who !== 'jordan' && who !== 'daniel') who = '';
+    var box = document.createElement('div');
+    box.className = 'kms-box kms-inlinebox';
+    box.innerHTML = callFormHTML(who, true);
+    host.className = 'kms-inline';
+    host.appendChild(box);
+    wireCallForm(box, who);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApply); else initApply();
+})();
