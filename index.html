@@ -869,7 +869,7 @@ document.querySelector('#referral-modal .modal-close') && document.querySelector
 (function () {
   // Per-person extras. Leave video empty until the person has a marketing video link.
   var EXTRA = {
-    jordan: { book: 'apply.html?ref=jordan', video: '' },
+    jordan: { book: '', video: '', teeOnly: true },
     daniel: { book: 'apply.html?ref=daniel', video: '' },
     mohammed: { book: '', video: '' }
   };
@@ -897,7 +897,7 @@ document.querySelector('#referral-modal .modal-close') && document.querySelector
     if (x.book) box.appendChild(btn('btn-gold', x.book, 'Book A Call'));
     box.appendChild(btn(x.book ? 'btn-outline' : 'btn-gold', TEE, 'Buy The King Maker Society Tee', true));
     if (x.video) box.appendChild(btn('btn-outline', x.video, 'Watch Their Video', true));
-    if (handle) box.appendChild(btn('btn-outline', handle.href, 'Instagram ' + handle.textContent, true));
+    if (handle && !x.teeOnly) box.appendChild(btn('btn-outline', handle.href, 'Instagram ' + handle.textContent, true));
     if (window.kmsOpenModal) window.kmsOpenModal('team-profile-modal');
   });
 })();
