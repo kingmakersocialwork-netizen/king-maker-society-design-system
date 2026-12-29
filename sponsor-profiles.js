@@ -19,7 +19,7 @@
       name: "G'rilla Box",
       line: 'Mouthguard care for fighters',
       about: "G'rilla Box makes an anti-microbial mouthguard case and G'rilla Juice cleaning solution. They sponsor Daniel from the King Maker Society team.",
-      video: 'https://www.instagram.com/reel/DehyUfwyyOw/', videoLabel: 'Watch The Sponsor Announcement',
+      video: 'https://www.instagram.com/reel/DehyUfwyyOw/', videoLabel: 'Watch The Unboxing Video',
       ig: 'https://www.instagram.com/grilla.box/', handle: '@grilla.box'
     },
     'maxed martial arts': {
@@ -32,8 +32,9 @@
     'bushido fresh': {
       name: 'Bushido Fresh',
       line: 'Clean gear. Warrior discipline.',
-      about: 'Bushido Fresh keeps fighters\u2019 gear clean and fresh. They partnered with King Maker Society on community campaigns, with fighters from our community showing the products in their training.',
+      about: 'Bushido Fresh makes a gym and gear spray to keep fighters\u2019 gear clean and fresh. They partnered with King Maker Society on community campaigns, with fighters from our community showing the products in their training.',
       video: REEL_BUSHIDO, videoLabel: 'Watch The Campaign Video',
+      video2: 'https://www.instagram.com/reel/DgDU3M6Px8c/', video2Label: 'Watch Ryan Bailey\u2019s Collab',
       ig: 'https://www.instagram.com/bushido_fresh/', handle: '@bushido_fresh'
     }
   };
@@ -81,6 +82,7 @@
     var perk = el('sp-perk'); perk.hidden = !d.perk; perk.textContent = d.perk || '';
     var box = el('sp-btns'); box.innerHTML = '';
     if (d.video) box.appendChild(link('sp-gold', d.video, d.videoLabel || 'Watch Video'));
+    if (d.video2) box.appendChild(link('sp-gold', d.video2, d.video2Label || 'Watch Video'));
     if (d.ig) box.appendChild(link('', d.ig, 'Instagram ' + d.handle));
     ov.classList.add('sp-open'); document.body.style.overflow = 'hidden';
     ov.querySelector('.sp-x').focus();
