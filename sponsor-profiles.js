@@ -12,14 +12,14 @@
       line: 'Weight management for fighters',
       about: 'Fuel Your Fight Camp helps fighters approach weight management through proper nutrition, hydration and performance focused planning. They report 350+ weight cuts across UFC, PFL, LFA and more.',
       perk: 'King Maker Society members can message @kingmakermma with the word FUEL to ask about the community discount.',
-      video: REEL_FUEL, videoLabel: 'Watch The Partnership Video',
+      video: REEL_FUEL, videoLabel: 'Watch The Partnership Video', work: 'fuel',
       ig: 'https://www.instagram.com/fuelyourfightcamp/', handle: '@fuelyourfightcamp'
     },
     "g'rilla box": {
       name: "G'rilla Box",
       line: 'Mouthguard care for fighters',
       about: "G'rilla Box makes an anti-microbial mouthguard case and G'rilla Juice cleaning solution. They sponsor Daniel from the King Maker Society team.",
-      video: 'https://www.instagram.com/reel/DehyUfwyyOw/', videoLabel: 'Watch The Unboxing Video',
+      video: 'https://www.instagram.com/reel/DehyUfwyyOw/', videoLabel: 'Watch The Unboxing Video', work: 'grilla',
       ig: 'https://www.instagram.com/grilla.box/', handle: '@grilla.box'
     },
     'maxed martial arts': {
@@ -27,13 +27,14 @@
       line: 'Online martial arts training',
       about: 'Maxed Martial Arts offers online training videos for martial artists, with 100+ videos in 7 languages.',
       perk: 'King Maker Society members can message @maxed_martial_arts and mention King Maker Society to ask about 30 days of free access.',
+      work: 'maxed',
       ig: 'https://www.instagram.com/maxed_martial_arts/', handle: '@maxed_martial_arts'
     },
     'bushido fresh': {
       name: 'Bushido Fresh',
       line: '',
       about: 'Bushido Fresh makes a gym and gear spray to keep fighters\u2019 gear clean and fresh. They partnered with King Maker Society on community campaigns, with fighters from our community showing the products in their training.',
-      video: REEL_BUSHIDO, videoLabel: 'Watch The Campaign Video',
+      video: REEL_BUSHIDO, videoLabel: 'Watch The Campaign Video', work: 'bushido',
       video2: 'https://www.instagram.com/reel/DgDU3M6Px8c/', video2Label: 'Watch Ryan Bailey\u2019s Collab',
       ig: 'https://www.instagram.com/bushido_fresh/', handle: '@bushido_fresh'
     }
@@ -66,11 +67,11 @@
   ov.className = 'sp-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'sp-name');
   ov.innerHTML = '<div class="sp-card"><button type="button" class="sp-x" aria-label="Close">&times;</button>' +
     '<img class="sp-logo" id="sp-logo" alt=""><h3 id="sp-name"></h3><p class="sp-line" id="sp-line"></p>' +
-    '<p class="sp-about" id="sp-about"></p><p class="sp-perk" id="sp-perk" hidden></p><div class="sp-btns" id="sp-btns"></div>' +
+    '<p class="sp-about" id="sp-about"></p><p class="sp-perk" id="sp-perk" hidden></p><div id="sp-work"></div><div class="sp-btns" id="sp-btns"></div>' +
     '<p class="sp-note">Sponsorship and discounts are offered by the brand and may change. Opens in a new tab.</p></div>';
   document.body.appendChild(ov);
 
-  var lastFocus = null;
+  var lastFocus = null, cat = null;
   function el(id) { return document.getElementById(id); }
   function link(cls, href, label) {
     var a = document.createElement('a'); a.className = 'sp-btn ' + cls; a.href = href; a.textContent = label;
@@ -85,6 +86,8 @@
     el('sp-logo').src = img.getAttribute('src'); el('sp-logo').alt = d.name + ' logo';
     el('sp-name').textContent = d.name; el('sp-line').textContent = d.line; el('sp-about').textContent = d.about;
     var perk = el('sp-perk'); perk.hidden = !d.perk; perk.textContent = d.perk || '';
+    var wk = el('sp-work'); if (cat) { cat.destroy(); cat = null; } wk.innerHTML = '';
+    if (d.work && window.KMSCatalog) cat = window.KMSCatalog.mount(wk, d.work, d.name);
     var box = el('sp-btns'); box.innerHTML = '';
     if (d.video) box.appendChild(link('sp-gold', d.video, d.videoLabel || 'Watch Video'));
     if (d.video2) box.appendChild(link('sp-gold', d.video2, d.video2Label || 'Watch Video'));
@@ -94,6 +97,7 @@
   }
   function close() {
     ov.classList.remove('sp-open'); document.body.style.overflow = '';
+    if (cat) { cat.destroy(); cat = null; }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
   }
   ov.addEventListener('click', function (e) { if (e.target === ov || (e.target.closest && e.target.closest('.sp-x'))) close(); });
