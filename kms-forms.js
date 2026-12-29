@@ -323,6 +323,87 @@
     openKms(coOv);
   }
 
+  /* ---------- sponsor forms (Get Sponsored for fighters, Become A Sponsor for brands) ---------- */
+  var spOv = null;
+  var LEVELS = ['Amateur', 'Pro', 'Not competing right now'];
+  var FOLLOWERS = ['Under 1,000', '1,000 to 5,000', '5,000 to 20,000', '20,000 to 100,000', '100,000 or more'];
+  var BUDGETS = ['Under $500', '$500 to $2,000', '$2,000 to $10,000', '$10,000 or more', 'Not sure yet'];
+  function sponsorHTML(kind) {
+    var fighter = kind === 'fighter';
+    var fields = fighter
+      ? inp('first_name', 'First name', 'text', true, 'autocomplete="given-name"') +
+        inp('handle', 'Instagram or TikTok handle', 'text', true, 'placeholder="@yourhandle"') +
+        inp('email', 'Email address', 'email', true, 'autocomplete="email"') +
+        inp('martial_art', 'Your martial art or sport', 'text', true) +
+        sel('level', 'Amateur or pro', LEVELS, true) +
+        inp('record', 'Your record and next fight (if any)', 'text', false, 'maxlength="120"') +
+        sel('followers', 'Followers on your biggest page', FOLLOWERS, false) +
+        area('wants', 'What kind of brands do you want to work with, and what content do you post?') +
+        sel('source_heard', 'Where did you come from?', SOURCES, true)
+      : inp('first_name', 'Your name', 'text', true, 'autocomplete="name"') +
+        inp('business', 'Business or brand name', 'text', true, 'maxlength="120"') +
+        inp('handle', 'Brand Instagram or website', 'text', true, 'placeholder="@yourbrand or yourbrand.com"') +
+        inp('email', 'Email address', 'email', true, 'autocomplete="email"') +
+        area('sells', 'What does your brand sell or offer?') +
+        sel('budget', 'Rough monthly budget for fighter campaigns', BUDGETS, false) +
+        area('wants', 'What kind of fighters or content are you looking for?') +
+        sel('source_heard', 'Where did you hear about us?', SOURCES, true);
+    var consent = '<label class="kms-chk"><input type="checkbox" name="consent" required><span>' +
+      (fighter ? 'I am 18 or older. ' : '') +
+      'I understand this is a request, not a promise. King Maker Society does not guarantee sponsors, deals, or income. I agree to be contacted about this request and I have read the <a href="#" data-modal="terms-modal" style="color:var(--gold,#f2c44a)">Terms</a> and <a href="#" data-modal="privacy-modal" style="color:var(--gold,#f2c44a)">Privacy Policy</a>.</span></label>';
+    return '<button class="kms-x" type="button" aria-label="Close">&times;</button>' +
+      '<h3>' + (fighter ? 'Get Sponsored' : 'Become A Sponsor') + '</h3>' +
+      '<p class="kms-sub">' + (fighter
+        ? 'Tell us about you so we can match you with brands and upcoming campaigns. It takes about two minutes.'
+        : 'Tell us about your brand so we can set up a campaign with content creating fighters. It takes about two minutes.') + '</p>' +
+      '<form novalidate>' + fields + HONEYPOT + consent +
+      '<p class="kms-err" role="alert"></p><button class="kms-btn" type="submit">' + (fighter ? 'Send my application' : 'Send my request') + '</button></form>';
+  }
+  function openSponsor(kind) {
+    if (!spOv) spOv = makeOverlay('kms-sponsor');
+    var fighter = kind === 'fighter';
+    var box = document.createElement('div');
+    box.className = 'kms-box';
+    box.innerHTML = sponsorHTML(kind);
+    spOv.innerHTML = '';
+    spOv.appendChild(box);
+    var form = box.querySelector('form');
+    box.querySelector('.kms-x').addEventListener('click', closeKms);
+    preselectReferrer(form);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var errEl = form.querySelector('.kms-err');
+      if (val(form, 'company')) return;
+      if (!val(form, 'first_name')) { errEl.textContent = 'Please enter your name.'; return; }
+      if (val(form, 'handle').length < 2) { errEl.textContent = fighter ? 'Please enter your Instagram or TikTok handle.' : 'Please enter your brand Instagram or website.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val(form, 'email'))) { errEl.textContent = 'Please enter a valid email address.'; return; }
+      if (fighter && !val(form, 'martial_art')) { errEl.textContent = 'Please enter your martial art or sport.'; return; }
+      if (fighter && !val(form, 'level')) { errEl.textContent = 'Please pick amateur or pro.'; return; }
+      if (!val(form, 'source_heard')) { errEl.textContent = 'Please tell us where you came from.'; return; }
+      if (!form.elements.consent.checked) { errEl.textContent = 'Please tick the box to continue.'; return; }
+      var notes = fighter
+        ? 'Level: ' + val(form, 'level') + ' | Record/next fight: ' + val(form, 'record') + ' | Followers: ' + val(form, 'followers') + ' | Wants: ' + val(form, 'wants')
+        : 'Business: ' + val(form, 'business') + ' | Sells: ' + val(form, 'sells') + ' | Budget: ' + val(form, 'budget') + ' | Wants: ' + val(form, 'wants');
+      send({
+        type: fighter ? 'fighter_sponsor' : 'brand_sponsor', first_name: val(form, 'first_name'), handle: val(form, 'handle'),
+        email: val(form, 'email'), martial_art: fighter ? val(form, 'martial_art') : '', goal: fighter ? 'Get sponsored' : 'Become a sponsor',
+        obstacle: notes, source_heard: val(form, 'source_heard'), referrer: val(form, 'referrer')
+      });
+      box.innerHTML = '<button class="kms-x" type="button" aria-label="Close">&times;</button><div class="kms-done"><h3>' +
+        (fighter ? 'Application received' : 'Request received') + '</h3><p class="kms-sub">Thanks, ' + val(form, 'first_name').replace(/[<>&"]/g, '') +
+        '. We will review this and reach out by email. Nothing is guaranteed, but we will be in touch.</p></div>';
+      box.querySelector('.kms-x').addEventListener('click', closeKms);
+    });
+    openKms(spOv);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-kms-form]') : null;
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    closeSiteModals();
+    openSponsor(t.getAttribute('data-kms-form') === 'brand' ? 'brand' : 'fighter');
+  }, true);
+
   /* ---------- hooks ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-modal],#call-choice-modal a.ref-card') : null;
