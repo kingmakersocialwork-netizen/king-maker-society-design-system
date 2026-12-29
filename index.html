@@ -868,7 +868,7 @@ document.querySelector('#referral-modal .modal-close') && document.querySelector
   // Per-person extras. Leave video empty until the person has a marketing video link.
   var EXTRA = {
     jordan: { book: 'https://calendly.com/jordanaliwork/1-1-call-w-jordan', video: '', ig: 'https://www.instagram.com/imjordanali/', tt: 'https://www.tiktok.com/@imjordanali' },
-    daniel: { book: 'https://calendly.com/daniel1redmond/30min', video: '', ig: 'https://www.instagram.com/chosenteezo', tt: 'https://www.tiktok.com/@teezo__' },
+    daniel: { book: 'https://calendly.com/daniel1redmond/30min', shirt: 'https://fightclubcrate.com/collections/fighters/products/unisex-regular-fit-cotton-t-shirt', video: '', ig: 'https://www.instagram.com/chosenteezo', tt: 'https://www.tiktok.com/@teezo__' },
     mohammed: { book: '', video: '', ig: '', tt: '' }
   };
   var TEE = 'https://fightclubcrate.com/products/king-maker-society-oversized-tee';
@@ -894,6 +894,7 @@ document.querySelector('#referral-modal .modal-close') && document.querySelector
     var box = document.getElementById('tp-actions'); box.innerHTML = '';
     if (x.book) box.appendChild(btn('btn-gold', x.book, 'Book A Call', true));
     box.appendChild(btn(x.book ? 'btn-outline' : 'btn-gold', TEE, 'Buy The King Maker Society Tee', true));
+    if (x.shirt) box.appendChild(btn('btn-outline', x.shirt, "Buy Daniel's Shirt", true));
     if (x.video) box.appendChild(btn('btn-outline', x.video, 'Watch Their Video', true));
     var ig = x.ig || (handle ? handle.href : '');
     var row = document.createElement('div');
