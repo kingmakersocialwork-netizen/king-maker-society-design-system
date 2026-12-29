@@ -277,24 +277,24 @@
     </div>
     <div class="team-grid">
       <article class="card team-card reveal">
-        <div class="team-photo" data-modal="team-action-modal" style="cursor:pointer;"><img src="assets/team-jordan.jpg" alt="Jordan Ali" loading="lazy" style="object-position: 51% 34%;" onerror="this.style.display='none'"></div>
-        <span class="team-name" data-modal="team-action-modal">Jordan Ali<span class="arrow">&rarr;</span></span>
+        <div class="team-photo" data-profile="jordan" style="cursor:pointer;"><img src="assets/team-jordan.jpg" alt="Jordan Ali" loading="lazy" style="object-position: 51% 34%;" onerror="this.style.display='none'"></div>
+        <span class="team-name" data-profile="jordan">Jordan Ali<span class="arrow">&rarr;</span></span>
         <span class="team-role">CEO &amp; Founder</span>
         <p class="team-bio">Built King Maker Society from the ground up. Jordan runs the community, leads the vision, and shows up for every member.</p>
         <a class="team-handle" href="https://www.instagram.com/imjordanali/" target="_blank" rel="noopener">@imjordanali</a>
       </article>
 
       <article class="card team-card reveal">
-        <div class="team-photo" data-modal="team-action-modal" style="cursor:pointer;"><img src="assets/team-daniel.jpg" alt="Daniel" loading="lazy" onerror="this.style.display='none'"></div>
-        <span class="team-name" data-modal="team-action-modal">Daniel<span class="arrow">&rarr;</span></span>
+        <div class="team-photo" data-profile="daniel" style="cursor:pointer;"><img src="assets/team-daniel.jpg" alt="Daniel" loading="lazy" onerror="this.style.display='none'"></div>
+        <span class="team-name" data-profile="daniel">Daniel<span class="arrow">&rarr;</span></span>
         <span class="team-role">Sales Manager</span>
         <p class="team-bio">Runs the sales pipeline for King Maker Society. Daniel makes sure every lead gets a real conversation and every member joins for the right reasons.</p>
         <a class="team-handle" href="https://www.instagram.com/chosenteezo" target="_blank" rel="noopener">@chosenteezo</a>
       </article>
 
       <article class="card team-card reveal">
-        <div class="team-photo" data-modal="team-action-modal" style="cursor:pointer;"><img src="assets/team-mohammed.jpg" alt="Mohammed Ali" loading="lazy" style="object-position: 50% 20%;" onerror="this.style.display='none'"></div>
-        <span class="team-name" data-modal="team-action-modal">Mohammed Ali<span class="arrow">&rarr;</span></span>
+        <div class="team-photo" data-profile="mohammed" style="cursor:pointer;"><img src="assets/team-mohammed.jpg" alt="Mohammed Ali" loading="lazy" style="object-position: 50% 20%;" onerror="this.style.display='none'"></div>
+        <span class="team-name" data-profile="mohammed">Mohammed Ali<span class="arrow">&rarr;</span></span>
         <span class="team-role">Head Of Short-Form Content</span>
         <p class="team-bio">Fighter and short-form content strategist inside King Maker Society. Mohammed brings real ring energy to the media side, building the King's Media brand through fight content, Reels, and short-form strategy that actually gets attention.</p>
         <a class="team-handle" href="https://www.instagram.com/Mohammed_MMA1" target="_blank" rel="noopener">@Mohammed_MMA1</a>
@@ -707,6 +707,19 @@
 </div>
 
 <!-- ============ TEAM CARD ACTION MODAL (Book A Call / Sign Up) ============ -->
+<div class="modal-overlay" id="team-profile-modal" role="dialog" aria-modal="true" aria-labelledby="tp-name">
+  <div class="modal">
+    <button class="modal-close" aria-label="Close">&times;</button>
+    <div class="modal-head" style="text-align:center;">
+      <img id="tp-photo" src="" alt="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 auto 0.75rem;display:block;">
+      <h3 id="tp-name"></h3>
+      <p id="tp-role"></p>
+    </div>
+    <p id="tp-bio" style="text-align:center;margin:0 0 1.25rem;"></p>
+    <div id="tp-actions" style="display:grid;gap:0.75rem;"></div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="team-action-modal" role="dialog" aria-modal="true" aria-labelledby="team-action-title">
   <div class="modal">
     <button class="modal-close" aria-label="Close">&times;</button>
@@ -852,5 +865,42 @@ document.querySelector('#referral-modal .modal-close') && document.querySelector
 </script>
 
 <script src="kms-forms.js?v=1" defer></script>
+<script>
+(function () {
+  // Per-person extras. Leave video empty until the person has a marketing video link.
+  var EXTRA = {
+    jordan: { book: '', video: '', teeOnly: true },
+    daniel: { book: 'apply.html?ref=daniel', video: '' },
+    mohammed: { book: '', video: '' }
+  };
+  var TEE = 'https://fightclubcrate.com/products/king-maker-society-oversized-tee';
+  function btn(cls, href, label, ext) {
+    var a = document.createElement('a');
+    a.className = 'btn ' + cls + ' btn-block';
+    a.href = href; a.textContent = label;
+    if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    return a;
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-profile]') : null;
+    if (!t) return;
+    var key = t.getAttribute('data-profile'), x = EXTRA[key] || {}, card = t.closest('.team-card');
+    if (!card) return;
+    var img = card.querySelector('.team-photo img'), handle = card.querySelector('.team-handle');
+    var ph = document.getElementById('tp-photo');
+    ph.src = img ? img.getAttribute('src') : ''; ph.alt = card.querySelector('.team-name').firstChild.textContent;
+    ph.style.objectPosition = img && img.style.objectPosition ? img.style.objectPosition : 'center top';
+    document.getElementById('tp-name').textContent = card.querySelector('.team-name').firstChild.textContent;
+    document.getElementById('tp-role').textContent = card.querySelector('.team-role').textContent;
+    document.getElementById('tp-bio').textContent = card.querySelector('.team-bio').textContent;
+    var box = document.getElementById('tp-actions'); box.innerHTML = '';
+    if (x.book) box.appendChild(btn('btn-gold', x.book, 'Book A Call'));
+    box.appendChild(btn(x.book ? 'btn-outline' : 'btn-gold', TEE, 'Buy The King Maker Society Tee', true));
+    if (x.video) box.appendChild(btn('btn-outline', x.video, 'Watch Their Video', true));
+    if (handle && !x.teeOnly) box.appendChild(btn('btn-outline', handle.href, 'Instagram ' + handle.textContent, true));
+    if (window.kmsOpenModal) window.kmsOpenModal('team-profile-modal');
+  });
+})();
+</script>
 </body>
 </html>
