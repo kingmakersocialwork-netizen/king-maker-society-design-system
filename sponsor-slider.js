@@ -9,6 +9,7 @@
     { img: 'assets/sponsors/slides/grilla-unboxing.jpg', brand: "G'rilla Box", label: 'Unboxing Video', href: 'https://www.instagram.com/reel/DehyUfwyyOw/', alt: "Unboxing a G'rilla Box product box", pos: 'center' },
     { img: 'assets/sponsors/slides/ryan-collab.jpg', brand: 'Bushido Fresh', label: 'Ryan\u2019s Collab', href: 'https://www.instagram.com/reel/DgDU3M6Px8c/', alt: 'Ryan Bailey Bushido Fresh collab', pos: 'center' },
     { img: 'assets/sponsors/slides/bushido-gear-spray.jpg', brand: 'Bushido Fresh', label: 'Gear Spray Video', href: 'https://www.instagram.com/reel/DgEATe1PJGh/', alt: 'Fighter using Bushido Fresh gear spray on a boxing glove', pos: 'center' },
+    { img: 'assets/sponsors/slides/bushido-gear-spray-2.jpg', brand: 'Bushido Fresh', label: 'Gear Spray Video', href: 'https://www.instagram.com/reel/DgK8vwkOCxl/', alt: 'Fighter spraying Bushido Fresh gear spray into a boxing glove', pos: 'center' },
   ];
 
   var css = '' +
