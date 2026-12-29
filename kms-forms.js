@@ -327,6 +327,12 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-modal],#call-choice-modal a.ref-card') : null;
     if (!t) return;
+    var dm = t.getAttribute('data-modal');
+    if (dm && dm !== 'referral-modal' && t.closest && t.closest('.kms-ov, .kms-inline')) {
+      var tgt = document.getElementById(dm);
+      if (tgt) { e.preventDefault(); e.stopPropagation(); tgt.classList.add('open'); tgt.style.zIndex = '10001'; }
+      return;
+    }
     if (t.getAttribute('data-modal') === 'referral-modal') {
       e.preventDefault(); e.stopPropagation();
       closeSiteModals();
