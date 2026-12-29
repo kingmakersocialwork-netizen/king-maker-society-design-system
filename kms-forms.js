@@ -15,7 +15,7 @@
       gold: { name: 'Gold', price: 75, shirt: false },
       platinum: { name: 'Platinum', price: 180, shirt: true },
       diamond: { name: 'Diamond', price: 300, shirt: true },
-      crown: { name: 'Unit Plan', price: 1000, shirt: true }
+      crown: { name: 'Crown', price: 1000, shirt: true }
     },
     MONTHS: [1, 3, 6, 9, 12],
     DISCOUNTS: { 1: 0, 3: 5, 6: 10, 9: 15, 12: 20 },
@@ -237,7 +237,7 @@
     var card = t.closest ? t.closest('.price-card') : null;
     if (card) {
       var txt = card.textContent;
-      if (/Unit Plan/i.test(txt)) return 'crown';
+      if (/Crown/i.test(txt)) return 'crown';
       if (/Diamond/i.test(txt)) return 'diamond';
       if (/Platinum/i.test(txt)) return 'platinum';
       if (/Gold/i.test(txt)) return 'gold';
