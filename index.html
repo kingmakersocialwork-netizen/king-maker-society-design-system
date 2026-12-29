@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="landing.css?v=200">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
+/* metallic reflective gold stat numbers with a light black shadow */
+.stat-num{background:linear-gradient(105deg,#7a5a12 0%,#c99a2e 14%,#f7e08a 30%,#fff6c9 42%,#e0b33f 56%,#a87a1c 74%,#f3d36b 90%,#8a6414 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-text-stroke:0;text-shadow:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));}
 .hero-sub h1{
   background:linear-gradient(180deg, #fdfcf9 0%, var(--off-white) 18%, var(--gold) 46%, #fff7df 52%, var(--gold-deep) 72%, var(--off-white) 100%);
   background-size:100% 260%;
@@ -195,34 +197,26 @@
     </h1>
     <p class="hero-sub-copy hero-sub" style="color:var(--off-white); font-weight:700; margin-left:auto; margin-right:auto; text-align:center;">Helping Fighters Build Their Brand And Get Seen By Sponsors</p>
     <div class="hero-cta">
-      <a class="btn btn-chrome btn-lg btn-shine" href="#" data-modal="referral-modal">Join The Community</a>
-      <a class="btn btn-chrome btn-lg btn-shine" href="#pillars" data-scroll>What We Offer</a>
+      <a class="btn btn-gold btn-lg btn-shine" href="#" data-modal="referral-modal">Join The Community</a>
+      <a class="btn btn-gold btn-lg btn-shine" href="#pillars" data-scroll>What We Offer</a>
     </div>
 
     <div class="stat-bar">
-      <div class="stat">
-        <div class="cd-label">&#9889; Next Master Class</div>
-        <div class="countdown">
-          <div class="cd-box"><span class="cd-val" id="cd-d">00</span><span class="cd-tag">Days</span></div>
-          <span class="cd-sep">:</span>
-          <div class="cd-box"><span class="cd-val" id="cd-h">00</span><span class="cd-tag">Hrs</span></div>
-          <span class="cd-sep">:</span>
-          <div class="cd-box"><span class="cd-val" id="cd-m">00</span><span class="cd-tag">Min</span></div>
-          <span class="cd-sep">:</span>
-          <div class="cd-box"><span class="cd-val" id="cd-s">00</span><span class="cd-tag">Sec</span></div>
-        </div>
-      </div>
       <div class="stat">
         <span class="stat-num pulse" id="member-count">0+</span>
         <span class="stat-label">Active Members</span>
       </div>
       <div class="stat">
-        <span class="stat-num">4</span>
-        <span class="stat-label">Live Group Calls / Month</span>
+        <span class="stat-num">Monthly</span>
+        <span class="stat-label">Community Calls</span>
       </div>
       <div class="stat">
         <span class="stat-num">10+</span>
         <span class="stat-label">Partner Brands &amp; Growing</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Community Chats</span>
       </div>
     </div>
   </div>
