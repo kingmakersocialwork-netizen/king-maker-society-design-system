@@ -5,7 +5,7 @@
 
   var CONFIG = {
     // Paste the Google Apps Script web app URL here (see the setup steps).
-    SHEET_ENDPOINT: '',
+    SHEET_ENDPOINT: 'https://script.google.com/macros/s/AKfycbyNXOfA0DD6MGG7mK0vK_yWL4wtlMLQhB9NU2tlAd6nx4H1K8x6iL91G8t4lQ4dLW6Nwg/exec',
     CALENDARS: {
       jordan: 'https://calendly.com/jordanaliwork/1-1-call-w-jordan',
       daniel: 'https://calendly.com/daniel1redmond/30min'
