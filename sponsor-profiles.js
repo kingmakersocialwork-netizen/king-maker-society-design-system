@@ -31,7 +31,7 @@
     },
     'bushido fresh': {
       name: 'Bushido Fresh',
-      line: 'Clean gear. Warrior discipline.',
+      line: '',
       about: 'Bushido Fresh makes a gym and gear spray to keep fighters\u2019 gear clean and fresh. They partnered with King Maker Society on community campaigns, with fighters from our community showing the products in their training.',
       video: REEL_BUSHIDO, videoLabel: 'Watch The Campaign Video',
       video2: 'https://www.instagram.com/reel/DgDU3M6Px8c/', video2Label: 'Watch Ryan Bailey\u2019s Collab',
@@ -46,13 +46,14 @@
     '.sp-x{position:absolute;top:8px;right:12px;background:none;border:0;color:#d4af37;font-size:30px;line-height:1;cursor:pointer;padding:6px 10px}' +
     '.sp-logo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid #d4af37;background:#000;margin:0 auto 12px;display:block}' +
     '.sp-card h3{margin:0 0 4px;font-size:1.5rem;color:#fff}' +
+    '.sp-line:empty{display:none}' +
     '.sp-line{margin:0 0 14px;color:#d4af37;font-weight:600;letter-spacing:.02em}' +
     '.sp-about{margin:0 0 14px;line-height:1.55;color:#e8e2d2}' +
     '.sp-perk{margin:0 0 16px;padding:10px 12px;border:1px solid rgba(212,175,55,.35);border-radius:10px;font-size:.92rem;color:#f4efe2}' +
     '.sp-btns{display:grid;gap:10px}' +
-    '.sp-btn{display:block;padding:14px 16px;border-radius:12px;font-weight:800;letter-spacing:.02em;text-decoration:none;text-align:center;border:1px solid #8a6a12;color:#1a1405!important;text-shadow:0 1px 0 rgba(255,255,255,.45);background:linear-gradient(180deg,#fff3b8 0%,#f1d36a 20%,#d4af37 48%,#a67c12 52%,#e9c95a 80%,#fff0a8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(120,85,10,.45),0 6px 16px rgba(0,0,0,.45);position:relative;overflow:hidden}' +
+    '.sp-btn{display:block;padding:14px 16px;border-radius:12px;font-weight:800;letter-spacing:.02em;text-decoration:none;text-align:center;border:1px solid #8a6a12;color:#140e00!important;text-shadow:none;background:linear-gradient(180deg,#ffe766 0%,#ffcc1a 50%,#f2b300 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.45);position:relative;overflow:hidden}' +
     '.sp-btn:hover,.sp-btn:focus-visible{filter:brightness(1.08)}' +
-    '.sp-btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:spShine 3.2s ease-in-out infinite}' +
+    '.sp-btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:spShine 3.2s ease-in-out infinite}' +
     '@keyframes spShine{0%,60%{left:-60%}100%{left:130%}}' +
     '@media (prefers-reduced-motion:reduce){.sp-btn:after{animation:none;display:none}}' +
     
