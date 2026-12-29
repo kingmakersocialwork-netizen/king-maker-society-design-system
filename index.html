@@ -869,9 +869,9 @@ document.querySelector('#referral-modal .modal-close') && document.querySelector
 (function () {
   // Per-person extras. Leave video empty until the person has a marketing video link.
   var EXTRA = {
-    jordan: { book: '', video: '', teeOnly: true },
-    daniel: { book: 'apply.html?ref=daniel', video: '' },
-    mohammed: { book: '', video: '' }
+    jordan: { book: 'https://calendly.com/jordanaliwork/1-1-call-w-jordan', video: '', ig: 'https://www.instagram.com/imjordanali/', tt: '' },
+    daniel: { book: 'https://calendly.com/daniel1redmond/30min', video: '', ig: 'https://www.instagram.com/chosenteezo', tt: '' },
+    mohammed: { book: '', video: '', ig: '', tt: '' }
   };
   var TEE = 'https://fightclubcrate.com/products/king-maker-society-oversized-tee';
   function btn(cls, href, label, ext) {
@@ -894,10 +894,16 @@ document.querySelector('#referral-modal .modal-close') && document.querySelector
     document.getElementById('tp-role').textContent = card.querySelector('.team-role').textContent;
     document.getElementById('tp-bio').textContent = card.querySelector('.team-bio').textContent;
     var box = document.getElementById('tp-actions'); box.innerHTML = '';
-    if (x.book) box.appendChild(btn('btn-gold', x.book, 'Book A Call'));
+    if (x.book) box.appendChild(btn('btn-gold', x.book, 'Book A Call', true));
     box.appendChild(btn(x.book ? 'btn-outline' : 'btn-gold', TEE, 'Buy The King Maker Society Tee', true));
     if (x.video) box.appendChild(btn('btn-outline', x.video, 'Watch Their Video', true));
-    if (handle && !x.teeOnly) box.appendChild(btn('btn-outline', handle.href, 'Instagram ' + handle.textContent, true));
+    var ig = x.ig || (handle ? handle.href : '');
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:1.25rem;justify-content:center;margin-top:0.5rem;color:var(--gold);';
+    function ico(href, label, svg) { var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', label); a.style.cssText = 'color:inherit;display:inline-flex;padding:0.4rem;'; a.innerHTML = svg; row.appendChild(a); }
+    if (ig) ico(ig, 'Instagram', '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>');
+    if (x.tt) ico(x.tt, 'TikTok', '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.5.02h3.4c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v3.5c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v8.2c-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72v3.6c-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36z"/></svg>');
+    if (row.children.length) box.appendChild(row);
     if (window.kmsOpenModal) window.kmsOpenModal('team-profile-modal');
   });
 })();
