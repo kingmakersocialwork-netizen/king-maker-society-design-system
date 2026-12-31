@@ -306,7 +306,7 @@
         '<div><span>You save</span><span>' + money(save) + '</span></div>' +
         '<div><span>Effective monthly price</span><span>' + money(total / m) + '</span></div>' +
         '<div class="tot"><span>Total today</span><span>' + money(total) + '</span></div>';
-      box.querySelector('.kms-note').textContent = (m > 1 ? 'One-time payment for ' + m + ' months. It does not renew automatically. ' : '') + (p.shirt ? (m > 1 || coPlan === 'crown' ? 'A free King Maker Society t-shirt is included with this plan.' : 'You get a free King Maker Society t-shirt with your second month.') : '');
+      box.querySelector('.kms-note').textContent = (m > 1 ? 'One-time payment for ' + m + ' months. It does not renew automatically. ' : '') + (p.shirt ? (m > 1 || (coPlan === 'crown' || coPlan === 'diamond') ? 'A free King Maker Society t-shirt is included with this plan.' : 'You get a free King Maker Society t-shirt with your second month.') : '');
       var btn = box.querySelector('.kms-pay');
       if (linkFor()) { btn.disabled = false; btn.textContent = 'Continue to payment · ' + money(total); }
       else { btn.disabled = true; btn.textContent = 'Payment link coming soon'; }
