@@ -23,7 +23,7 @@
     LINKS: {
       gold: { 1: '', 3: '', 6: '', 9: '', 12: '' },
       platinum: { 1: '', 3: '', 6: '', 9: '', 12: '' },
-      diamond: { 1: 'https://buy.stripe.com/28E5kEd3y0kPe7O0YN57W0M', 3: 'https://buy.stripe.com/5kQfZibZu9Vp5BigXL57W0N', 6: '', 9: '', 12: '' },
+      diamond: { 1: 'https://buy.stripe.com/28E5kEd3y0kPe7O0YN57W0M', 3: 'https://buy.stripe.com/5kQfZibZu9Vp5BigXL57W0N', 6: 'https://buy.stripe.com/4gMdRa0gM8Rld3K4aZ57W0O', 9: 'https://buy.stripe.com/9B69AU1kQ7NhaVC36V57W0P', 12: '' },
       crown: { 1: 'https://buy.stripe.com/3cI5kEe7CaZt6Fm5f357W0H', 3: 'https://buy.stripe.com/bJeaEY7Je4B5bZGbDr57W0I', 6: 'https://buy.stripe.com/6oU8wQ2oU7Nh9RycHv57W0J', 9: 'https://buy.stripe.com/aFa7sM1kQgjNbZGbDr57W0K', 12: 'https://buy.stripe.com/aFadRaaVq7Nh1l28rf57W0L' }
     }
   };
