@@ -23,7 +23,7 @@
     LINKS: {
       gold: { 1: '', 3: '', 6: '', 9: '', 12: '' },
       platinum: { 1: '', 3: '', 6: '', 9: '', 12: '' },
-      diamond: { 1: '', 3: '', 6: '', 9: '', 12: '' },
+      diamond: { 1: 'https://buy.stripe.com/28E5kEd3y0kPe7O0YN57W0M', 3: '', 6: '', 9: '', 12: '' },
       crown: { 1: 'https://buy.stripe.com/3cI5kEe7CaZt6Fm5f357W0H', 3: 'https://buy.stripe.com/bJeaEY7Je4B5bZGbDr57W0I', 6: 'https://buy.stripe.com/6oU8wQ2oU7Nh9RycHv57W0J', 9: 'https://buy.stripe.com/aFa7sM1kQgjNbZGbDr57W0K', 12: 'https://buy.stripe.com/aFadRaaVq7Nh1l28rf57W0L' }
     }
   };
@@ -306,7 +306,7 @@
         '<div><span>You save</span><span>' + money(save) + '</span></div>' +
         '<div><span>Effective monthly price</span><span>' + money(total / m) + '</span></div>' +
         '<div class="tot"><span>Total today</span><span>' + money(total) + '</span></div>';
-      box.querySelector('.kms-note').textContent = (m > 1 ? 'One-time payment for ' + m + ' months. It does not renew automatically. ' : '') + (p.shirt ? (m > 1 || coPlan === 'crown' ? 'A free King Maker Society t-shirt is included with this plan.' : 'You get a free King Maker Society t-shirt with your second month.') : '');
+      box.querySelector('.kms-note').textContent = (m > 1 ? 'One-time payment for ' + m + ' months. It does not renew automatically. ' : '') + (p.shirt ? (m > 1 || (coPlan === 'crown' || coPlan === 'diamond') ? 'A free King Maker Society t-shirt is included with this plan.' : 'You get a free King Maker Society t-shirt with your second month.') : '');
       var btn = box.querySelector('.kms-pay');
       if (linkFor()) { btn.disabled = false; btn.textContent = 'Continue to payment · ' + money(total); }
       else { btn.disabled = true; btn.textContent = 'Payment link coming soon'; }
