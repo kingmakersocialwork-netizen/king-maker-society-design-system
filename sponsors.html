@@ -579,13 +579,18 @@ html { overflow-x: clip; }
         </a>
         <a class="ref-tier-card tier-featured" id="tier-vip" href="#" target="_blank" rel="noopener">
           <span class="tier-badge-pop">Most Popular</span>
-          <div style="text-align:center;flex-shrink:0;width:60px;"><div class="tier-price">$150<span>/mo</span></div></div>
+          <div style="text-align:center;flex-shrink:0;width:60px;"><div class="tier-price">$180<span>/mo</span></div></div>
           <div class="tier-info"><span class="tier-name">Platinum</span><span class="tier-desc">Everything in Gold · 2 Mentorship Calls A Month · Weekly Shoutouts · Video Projects</span></div>
           <span class="tier-arrow">&rarr;</span>
         </a>
         <a class="ref-tier-card" id="tier-elite" href="#" target="_blank" rel="noopener">
           <div style="text-align:center;flex-shrink:0;width:60px;"><div class="tier-price">$300<span>/mo</span></div></div>
           <div class="tier-info"><span class="tier-name">Diamond</span><span class="tier-desc">Everything in Platinum · 4 Mentorship Calls A Month · Media Kit Help</span></div>
+          <span class="tier-arrow">&rarr;</span>
+        </a>
+        <a class="ref-tier-card" id="tier-crown" href="#" target="_blank" rel="noopener">
+          <div style="text-align:center;flex-shrink:0;width:72px;"><div class="tier-price">$1,000<span>/mo</span></div></div>
+          <div class="tier-info"><span class="tier-name">Crown</span><span class="tier-desc">Everything in Diamond · 12 Mentorship Calls A Month · Editing Help · Sponsorship Priority</span></div>
           <span class="tier-arrow">&rarr;</span>
         </a>
       </div>
@@ -694,7 +699,7 @@ html { overflow-x: clip; }
       <div class="legal">
         <div class="legal-item"><h4>1. Agreement</h4><p>By joining King Maker Society LLC ("King Maker Society," "we," or "us") or using this website, you agree to these Terms of Service.</p></div>
         <div class="legal-item"><h4>2. Eligibility</h4><p>You must be at least 18 years old to purchase a membership.</p></div>
-        <div class="legal-item"><h4>3. What Membership Includes</h4><p>King Maker Society is an online community for martial artists, fighters, and creators. Membership includes access to the community support chats, community group calls on Zoom, and the benefits listed for your tier on this website. Gold includes 1 one-on-one mentorship call a month, Platinum includes 2, and Diamond includes 4. Calls are scheduled by agreement and may be rescheduled when needed. Tier benefits and prices are shown on this website at sign up.</p></div>
+        <div class="legal-item"><h4>3. What Membership Includes</h4><p>King Maker Society is an online community for martial artists, fighters, and creators. Membership includes access to the community support chats, community group calls on Zoom, and the benefits listed for your tier on this website. Gold includes 1 one-on-one mentorship call a month, Platinum includes 2, Diamond includes 4, and Crown includes 12. Calls are scheduled by agreement and may be rescheduled when needed. Tier benefits and prices are shown on this website at sign up.</p></div>
         <div class="legal-item"><h4>4. Membership &amp; Billing</h4><p>Memberships are billed monthly in advance through Stripe and renew automatically until cancelled. If prices or tier benefits change, we will tell you before the change applies to your next billing period.</p></div>
         <div class="legal-item"><h4>5. Cancellation &amp; Refunds</h4><p>You can cancel anytime through your billing portal or by emailing <a href="mailto:jordanali@kingmakersociety.org">jordanali@kingmakersociety.org</a>. Cancelling stops future billing, and you keep access until the end of the month you already paid for. No refunds for partial months or unused access.</p></div>
         <div class="legal-item"><h4>6. No Guarantees</h4><p>We do not guarantee results, income, athletic outcomes, sponsorships, or sponsor attention. Sponsor visibility, introductions, and opportunities are not promises of a deal or payment.</p></div>
@@ -759,9 +764,9 @@ html { overflow-x: clip; }
 <script>
 /* REFERRAL MODAL: 2-STEP FLOW */
 const STRIPE_LINKS = {
-  jordan:   { basic:'https://buy.stripe.com/dRm5kEgfK8RlgfW9vj57W0D', vip:'https://buy.stripe.com/8x28wQ1kQ7Nhd3K36V57W0E', elite:'https://buy.stripe.com/9B66oI1kQ0kPe7OgXL57W0F' },
-  mohammed: { basic:'https://buy.stripe.com/dRm5kEgfK8RlgfW9vj57W0D', vip:'https://buy.stripe.com/8x28wQ1kQ7Nhd3K36V57W0E', elite:'https://buy.stripe.com/9B66oI1kQ0kPe7OgXL57W0F' },
-  none:     { basic:'https://buy.stripe.com/dRm5kEgfK8RlgfW9vj57W0D', vip:'https://buy.stripe.com/8x28wQ1kQ7Nhd3K36V57W0E', elite:'https://buy.stripe.com/9B66oI1kQ0kPe7OgXL57W0F' },
+  jordan:   { basic:'https://buy.stripe.com/cNi28sfbGgjN3taePD57W0R', vip:'https://buy.stripe.com/9B67sM3sYd7B2p68rf57W0W', elite:'https://buy.stripe.com/28E5kEd3y0kPe7O0YN57W0M', crown:'https://buy.stripe.com/3cI5kEe7CaZt6Fm5f357W0H' },
+  mohammed: { basic:'https://buy.stripe.com/cNi28sfbGgjN3taePD57W0R', vip:'https://buy.stripe.com/9B67sM3sYd7B2p68rf57W0W', elite:'https://buy.stripe.com/28E5kEd3y0kPe7O0YN57W0M', crown:'https://buy.stripe.com/3cI5kEe7CaZt6Fm5f357W0H' },
+  none:     { basic:'https://buy.stripe.com/cNi28sfbGgjN3taePD57W0R', vip:'https://buy.stripe.com/9B67sM3sYd7B2p68rf57W0W', elite:'https://buy.stripe.com/28E5kEd3y0kPe7O0YN57W0M', crown:'https://buy.stripe.com/3cI5kEe7CaZt6Fm5f357W0H' },
 };
 function selectReferrer(name, key) {
   var links = STRIPE_LINKS[key] || STRIPE_LINKS.none;
@@ -769,6 +774,7 @@ function selectReferrer(name, key) {
   document.getElementById('tier-basic').href  = links.basic;
   document.getElementById('tier-vip').href    = links.vip;
   document.getElementById('tier-elite').href  = links.elite;
+  document.getElementById('tier-crown').href  = links.crown;
   document.getElementById('ref-step-1').style.display = 'none';
   document.getElementById('ref-step-2').style.display = 'block';
 }
