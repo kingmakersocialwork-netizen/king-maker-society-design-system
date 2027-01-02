@@ -871,3 +871,29 @@ img { display: block; max-width: 100%; }
 .btn-gold{background:var(--gold-metal);color:#1a1200;border-color:#e8c25a;text-shadow:0 1px 0 rgba(255,255,255,0.35);box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -2px 0 rgba(90,60,5,0.35),0 6px 18px -8px rgba(242,200,75,0.55);}
 .btn-gold:hover{background:var(--gold-metal-hover);color:#1a1200;border-color:#fff0a8;box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),inset 0 -2px 0 rgba(90,60,5,0.3),0 14px 34px -14px rgba(242,200,75,0.75);}
 .badge-gold{background:var(--gold-metal);color:#1a1200;text-shadow:0 1px 0 rgba(255,255,255,0.35);}
+
+/* ---- Sideways scroll and top bar fit (all pages) ----
+   The big hero glow is wider than the screen, so clip it and keep the page
+   from scrolling sideways. Tighten the top bar on PCs so the right side
+   buttons are never cut off. */
+html { overflow-x: clip; }
+.hero, .hero-sub { overflow-x: clip; }
+@media (min-width: 981px) {
+  .nav-inner { max-width: 1500px; gap: 1rem; padding-left: 28px; padding-right: 28px; }
+  .nav-links { gap: 1rem; margin-left: auto; margin-right: auto; min-width: 0; }
+  .nav-actions { gap: 10px; }
+  .nav-actions .btn { white-space: nowrap; padding-left: 14px; padding-right: 14px; }
+}
+@media (min-width: 981px) and (max-width: 1320px) {
+  .nav-ig { font-size: 0; gap: 0; }
+  .nav-ig svg { width: 20px; height: 20px; }
+}
+@media (min-width: 981px) and (max-width: 1160px) {
+  .nav-inner { padding-left: 16px; padding-right: 16px; gap: .6rem; }
+  .nav-logo span { font-size: 1.05rem; letter-spacing: .05em; }
+  .nav-logo img { width: 30px; height: 30px; }
+  .nav-links { gap: .7rem; }
+  .nav-links a { font-size: .7rem; letter-spacing: .05em; }
+  .nav-ig { display: none; }
+  .nav-actions .btn { padding-left: 10px; padding-right: 10px; font-size: .68rem; letter-spacing: .08em; }
+}
