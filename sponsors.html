@@ -232,6 +232,22 @@
 /* Group Calls nav fit */
   .nav-links { gap: 1.25rem; }
   .nav-links a { white-space: nowrap; letter-spacing: 0.1em; font-size: 0.8rem; }
+/* Sideways scroll fix: the big hero glow is wider than the screen, so clip it
+   to the hero and keep the whole page from scrolling sideways. */
+html { overflow-x: clip; }
+.hero, .hero-sub { overflow-x: clip; }
+/* Top bar fit on PCs: let the bar use the full width and tighten it so the
+   Become A Sponsor button is never cut off at the right edge. */
+@media (min-width: 981px) {
+  .nav-inner { max-width: 1500px; gap: 1rem; padding-left: 28px; padding-right: 28px; }
+  .nav-links { gap: 1rem; margin-left: auto; margin-right: auto; min-width: 0; }
+  .nav-actions { gap: 10px; }
+  .nav-actions .btn { white-space: nowrap; padding-left: 14px; padding-right: 14px; }
+}
+@media (min-width: 981px) and (max-width: 1320px) {
+  .nav-ig { font-size: 0; gap: 0; }
+  .nav-ig svg { width: 20px; height: 20px; }
+}
 </style>
 </head>
 <body>
@@ -798,7 +814,7 @@ function toggleFaq(btn) {
 })();
 </script>
 <script src="kms-forms.js?v=20261231l" defer></script>
-<script src="sponsor-flow.js?v=2" defer></script>
+<script src="sponsor-apply.js?v=2" defer></script>
 <script src="sponsor-profiles.js?v=20261230b" defer></script>
 <script src="sponsor-catalog.js?v=20261230a" defer></script>
 <script src="sponsor-slider.js?v=20261229c" defer></script>
