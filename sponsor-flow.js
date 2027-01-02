@@ -23,7 +23,7 @@
 
   var FLOWS = {
     fighter: {
-      title: 'GET SPONSORED', hero: ['GET', 'SPONSORED'],
+      title: 'GET SPONSORED', hero: ['GET', 'SPONSORED'], tag: 'Your talent deserves recognition.', ben: [['paid','Paid Partnerships'],['gift','Complimentary Products'],['link','Affiliate Opportunities'],['trophy','Competition Sponsorships'],['cam','Content Creation Opportunities']], lead: 'Join the King Maker Society sponsorship waitlist and get considered for upcoming brand partnerships, paid campaigns and exclusive opportunities.',
       intro: 'Join the sponsorship waitlist and get considered for brand partnerships, paid campaigns and exclusive opportunities. About three minutes.',
       fine: 'Free to apply. Membership is not required. Sponsorship is not guaranteed.',
       steps: [
@@ -39,7 +39,7 @@
       next: ['We review your application.', 'If it fits, we email you about brands and campaigns.', 'Want to move faster? Book a quick call.']
     },
     brand: {
-      title: 'BECOME A SPONSOR', hero: ['BECOME A', 'SPONSOR'],
+      title: 'BECOME A SPONSOR', hero: ['BECOME A', 'SPONSOR'], tag: 'Put your brand behind real fighters.', ben: [['cam','Fighter Content Campaigns'],['gift','Product Features'],['link','Affiliate Sales'],['trophy','Event Presence'],['paid','Ambassador Partnerships']], lead: 'Tell us about your brand and we will set up a campaign with content creating fighters from the King Maker Society community.',
       intro: 'Tell us about your brand so we can set up a campaign with content creating fighters. About two minutes.',
       fine: 'Free to request. Results are not guaranteed and everything is agreed in writing before it goes live.',
       steps: [
@@ -64,6 +64,15 @@
   var css = '' +
     '.kf-ov{touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:fixed;inset:0;z-index:10000;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:#000;font-family:inherit}' +
     '.kf-ov.open{display:block}' +
+    '.kf-intro{flex:1;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding-top:10px}' +
+    '.kf-crown{display:block;width:150px;max-width:55%;height:auto;margin:6px auto 14px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}' +
+    '.kf-ih{margin:0;text-align:center;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:.14em;text-transform:uppercase;font-weight:800;background:linear-gradient(180deg,#fff,#c9ccd1 55%,#8e939b);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}' +
+    '.kf-itag{margin:10px 0 0;text-align:center;color:#e8c25a;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;font-weight:700;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}' +
+    '.kf-ilead{margin:18px 0 0;text-align:center;color:#fff;font-size:1.05rem;line-height:1.6;font-weight:500;font-family:Roboto,"Helvetica Neue",Arial,sans-serif}' +
+    '.kf-ben{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 22px}' +
+    '.kf-ben div{display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:.95rem;font-weight:700;color:#fff;background:rgba(255,255,255,.05);font-family:Roboto,"Helvetica Neue",Arial,sans-serif}' +
+    '.kf-ben div:last-child{grid-column:1/-1}.kf-ben svg{flex:none;width:22px;height:22px;stroke:#e8c25a;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}' +
+    '@media (max-width:640px){.kf-ben{grid-template-columns:1fr}}' +
     '.kf-app{position:relative;width:100%;max-width:460px;min-height:100%;margin:0 auto;padding:22px 24px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden;color:#fff;background:linear-gradient(180deg,#000,#0b0905 55%,#1a1203)}' +
     '.kf-app:before{content:"";position:absolute;left:-90px;top:-70px;width:400px;height:400px;background:radial-gradient(circle,rgba(242,196,74,.33),transparent 65%);pointer-events:none}' +
     '.kf-app>*{position:relative}' +
@@ -158,10 +167,12 @@
   function chk(id, html, checked) { return '<label class="kf-chk"><input type="checkbox" id="' + id + '"' + (checked ? ' checked' : '') + '><span>' + html + '</span></label>'; }
 
   /* ---------- screens ---------- */
+  function ic(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';}
+  var ICO={paid:ic('<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.4-2.5-1.2M12 6.5V8M12 16v1.5"/>'),gift:ic('<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-3-5 0 .5 1.3 3 1 5 0zm0 0c2-4 6-3 5 0-.5 1.3-3 1-5 0z"/>'),link:ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),trophy:ic('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M9.5 17h5"/>'),cam:ic('<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>')};
   function renderIntro() {
-    var f = F();
-    box.innerHTML = '<div class="kf-view">' + topBar(0) + '<div class="kf-cols"><div class="kf-left">' + T(f.hero, 'kf-hero') + '<p class="kf-desc">' + esc(f.intro) + '</p></div>' +
-      '<div class="kf-right"><div class="kf-foot"><button type="button" class="kf-btn" data-act="start"><span>START</span><span class="kf-arr" aria-hidden="true">&rarr;</span></button><p class="kf-fine">' + esc(f.fine) + '</p></div></div></div></div>';
+    var f = F(), b = f.ben.map(function (x) { return '<div>' + ICO[x[0]] + esc(x[1]) + '</div>'; }).join('');
+    box.innerHTML = '<div class="kf-view">' + topBar(0) + '<div class="kf-intro"><img class="kf-crown" src="assets/logo.png?v=4" alt="King Maker Society crown"><h2 class="kf-ih">' + esc(f.title) + '</h2><p class="kf-itag">' + esc(f.tag) + '</p><p class="kf-ilead">' + esc(f.lead) + '</p><div class="kf-ben">' + b + '</div>' +
+      '<div class="kf-foot"><button type="button" class="kf-btn" data-act="start"><span>APPLY NOW</span><span class="kf-arr" aria-hidden="true">&rarr;</span></button><p class="kf-fine">' + esc(f.fine) + '</p></div></div></div>';
     focusFirst();
   }
   function partHTML(p) {
